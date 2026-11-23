@@ -1,14 +1,3 @@
-def sign_up():
-    user_id = input("Create user ID: ")
-    password = input("Create password: ")
-
-    file = open("users.csv", "a")
-    file.write(user_id + "," + password + "\n")
-    file.close()
-
-    print("Account created successfully")
-
-
 def authenticate():
     account = input("Do you have an account? (yes/no): ")
 
