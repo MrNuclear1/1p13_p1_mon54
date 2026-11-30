@@ -51,6 +51,7 @@ arm.set_arm_position([0.7032788836876254, 0.057860788542007394, 0.25576849644742
 arm.rotate_base(2)
 arm.rotate_shoulder(3)
 arm.rotate_gripper(-480)
+arm.rotate_shoulder(-15)
 arm.set_arm_position([0.04156868013291818, -0.4338877917384765, 0.4586449691769377])
 arm.rotate_base(-5)
 arm.rotate_gripper(1080)
