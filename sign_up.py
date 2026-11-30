@@ -76,10 +76,11 @@ def sign_up():
         return None
 
     # Check existing records
-    try:
-        users_file = open(USERS_FILENAME, "r", encoding="utf-8")
-    except FileNotFoundError:
-        users_file = None
+    users_file = open(USERS_FILENAME, "a")
+    users-file.close()
+    users_file = open(USERS_FILENAME, "r", encoding="utf-8")
+
+
 
     last_line = ""
     if users_file is not None:
@@ -119,3 +120,23 @@ def sign_up():
 
     print("Account created successfully.")
     return None
+
+
+
+sign_up()
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
