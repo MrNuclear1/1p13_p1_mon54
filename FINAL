@@ -1,0 +1,399 @@
+## Constants
+USERS_FILENAME = "users.csv"
+CSV_UNSAFE_CHARACTERS = ',"\r\n'
+MINIMUM_PASSWORD_LENGTH = 6
+PASSWORD_SYMBOLS = "!.@#$%^&*()_[]"
+BCRYPT_MAX_PASSWORD_BYTES = 72  # bcrypt limits bytes, which can outnumber characters.
+
+
+## Password Validation
+def password_is_strong(password):
+    """Check whether a password satisfies the five strength requirements.
+
+    Parameters: password is the string to check.
+    Input: None.
+    Output: None.
+    Return value: True if all five requirements are met, otherwise False.
+    """
+    if len(password) < MINIMUM_PASSWORD_LENGTH:
+        return False
+
+    has_uppercase = False
+    has_lowercase = False
+    has_digit = False
+    has_symbol = False
+
+
+    for character in password:
+        if character.isalpha() and character.isupper():
+
+            has_uppercase = True
+        elif character.isalpha() and character.islower():
+            has_lowercase = True
+
+        elif character.isdigit():
+            has_digit = True
+        elif character in PASSWORD_SYMBOLS:
+            has_symbol = True
+
+    return has_uppercase and has_lowercase and has_digit and has_symbol
+
+
+## Account Registration
+def sign_up():
+    """Create a warehouse account with a unique user ID and a strong password.
+
+    Parameters: None.
+    Input: A user ID and password from the keyboard and records from users.csv,
+        if the file exists.
+    Output: Prints a result. On success, appends the ID and its bcrypt hash to
+        users.csv, creating the file if needed.
+    Return value: None.
+    """
+    # Input
+    user_id = input("Enter a user ID: ").strip()
+    password = input("Enter a password: ")
+
+    # Validate credentials
+    if user_id == "" or password == "":
+        print("User ID and password cannot be empty.")
+        return None
+    for character in user_id:
+        if character in CSV_UNSAFE_CHARACTERS:
+            print("User IDs cannot contain commas, double quotes, or line breaks.")
+            return None
+    if not password_is_strong(password):
+        print("Use at least " + str(MINIMUM_PASSWORD_LENGTH)+ " characters with an uppercase letter, a lowercase letter, " "a digit, and one of these symbols: " + PASSWORD_SYMBOLS)
+        return None
+
+    password_bytes = password.encode("utf-8")
+    if len(password_bytes) > BCRYPT_MAX_PASSWORD_BYTES:
+        print("Password exceeds bcrypt's " + str(BCRYPT_MAX_PASSWORD_BYTES)
+              + "-byte UTF-8 limit.")
+        return None
+
+    # Check existing records
+    users_file = open(USERS_FILENAME, "a")
+    users-file.close()
+    users_file = open(USERS_FILENAME, "r", encoding="utf-8")
+
+
+
+    last_line = ""
+    if users_file is not None:
+        for line in users_file:
+            last_line = line
+            if line.strip() == "":
+                continue
+
+
+            fields = line.split(",")
+
+
+            if len(fields) != 2 or '"' in line:
+                users_file.close()
+                print("users.csv must contain two unquoted fields per record.")
+                return None
+
+
+            if fields[0] == user_id:
+                users_file.close()
+                print("That user ID already exists.")
+                return None
+        users_file.close()
+
+
+    hashed_password = bcrypt.hashpw(password_bytes, bcrypt.gensalt()).decode("utf-8")
+    new_record = user_id + "," + hashed_password + "\n"
+
+
+    if last_line != "" and last_line[-1] != "\n":
+        new_record = "\n" + new_record
+
+    users_file = open(USERS_FILENAME, "a", encoding="utf-8")
+    users_file.write(new_record)
+    users_file.close()
+
+
+    print("Account created successfully.")
+    return None
+
+
+
+# sign_up()
+
+def authenticate():
+    while True:
+        account = input("Do you have an account? (yes/no): ")
+
+        if account == "no":
+            sign_up()
+
+        user_id = input("Enter user ID: ")
+        password = input("Enter password: ")
+
+        file = open("users.csv", "r")
+
+        for line in file:
+            user = line.strip().split(",")
+
+            if user[0] == user_id and bcrypt.checkpw(password.encode('utf-8'), user[1].encode('utf-8')):
+                file.close()
+                print("Login successful")
+                return user_id
+
+        file.close()
+        print("Login failed")
+
+# authenticate()
+
+def lookup_products(products):
+    """Function uses a list of products as a parameter, retireves the prices and returns a 2D list with the product and price, or outputs an error message if a product is invalid. """
+
+    list=[]
+
+    # products= scan_barcode()
+    products = products.split(' ')
+
+    for i in products:
+
+        item_found = False
+
+        file = open("products.csv", 'r')
+
+        for line in file:
+            item = line.split(',')
+
+            product=item[0]
+            price = item[1]
+
+            if i == product:
+                list.append([product, float(price)])
+
+                item_found = True
+
+        file.close()
+
+        if item_found == False:
+            print(i, 'does not exist')
+
+    return list
+
+#testing
+products= 'Sponge Bottle Rook'
+
+list = lookup_products(products)
+print(list)
+
+import random
+import turtle
+tax_rate = 0.13
+orders_file = "orders.csv"
+
+def complete_order(userid, product_list):
+    #Calculates total
+    subtotal = 0 #initializes
+    for name, price in product_list:
+        subtotal += float(price)
+    discount_num = random.randint(5,50)
+    discount = subtotal * discount_num / 100
+    tax = (subtotal - discount) * tax_rate
+    total = subtotal - discount + tax
+
+    #Adds order to order.csv
+    line = f"{userid},{total:.2f}"
+    for name, price in product_list:
+        line += "," + name
+
+    file = open("orders.csv",'w')
+    file.write(line + "\n")
+    file.close
+
+    count = 0
+    file = open("orders.csv",'r')
+    for row in file:
+        if row.split(",")[0].strip() == str(userid):
+            count += 1
+    file.close()
+
+    height = 330 + 25 * len(product_list)
+    screen = turtle.Screen()
+    screen.setup(460, height + 40)
+    screen.bgcolor("lightgray")
+    t = turtle.Turtle()
+    t.hideturtle()
+    t.speed(0)
+    t.penup()
+    font = ("Times New Roman", 12, "normal")
+    bold = ("Times New Roman", 13, "bold")
+    left = -160
+    right = 160
+    top = height / 2
+
+    #white paper
+    t.goto(-180, top)
+    t.fillcolor("white")
+    t.begin_fill()
+    t.pendown()
+    for _ in range(2):
+        t.forward(360)
+        t.right(90)
+        t.forward(height)
+        t.right(90)
+    t.end_fill()
+    t.penup()
+
+
+    #Texts
+    rows = [("CENTER","ORDER RECEIPT","black"),("CENTER",f"Customer: {userid}","black"),("LINE","","black")]
+    for name, price in product_list:
+        rows.append((name,f"${float(price):.2f}","black"))
+    rows.append(("LINE","","black"))
+    rows.append(("Subtotal",f"${subtotal:.2f}","black"))
+    rows.append((f"Discount({discount_num}%)", f"-${discount:.2f}","green"))
+    rows.append((f"Tax({tax_rate:.0%})",f"${tax:.2f}","black"))
+    rows.append(("LINE","","black"))
+    rows.append(("TOTAL",f"${total:.2f}","black"))
+    rows.append(("CENTER","Thank you!","darkblue"))
+    rows.append(("CENTER",f"You have placed {count} order(s) so far.","darkblue"))
+
+    y = top - 35
+    for label, amount, color in rows:
+        t.color(color)
+        if label == "LINE":
+            t.goto(left, y + 10)
+            t.pendown()
+            t.goto(right, y + 10)
+            t.penup()
+            y -= 15
+        elif label == "CENTER":
+            t.goto(0,y)
+            t.write(amount, align="center",font=font)
+            y -= 25
+        else:
+            style = bold if label == "TOTAL" else font
+            t.goto(left,y)
+            t.write(label,font=style)
+            t.goto(right,y)
+            t.write(amount,align="right",font=style)
+            y -= 25
+    screen.exitonclick()
+
+#test
+# orders = [["Notesbook",4.50],["Pen",1.25],["Backpack",39.99]]
+# complete_order("user123", orders)
+
+def customer_summary(userid):
+
+    # Initialize variables and lists
+    total_spent = 0
+    order_count = 0
+    product_names = []
+    product_counts = []
+
+    # Open the orders file
+    file = open("orders.csv", "r")
+
+    # Go through each order
+    for line in file:
+        order = line.strip().split(",")
+
+        # Check if the order belongs to the user
+        if order[0] == userid:
+
+            # Update the number of orders and total spent
+            order_count += 1
+            total_spent += float(order[1])
+
+            # Go through the products in the order
+            for product in order[2:]:
+
+                # Update quantity if product already exists
+                if product in product_names:
+                    index = product_names.index(product)
+                    product_counts[index] += 1
+
+                # Add new product to the lists
+                else:
+                    product_names.append(product)
+                    product_counts.append(1)
+
+    # Close the file
+    file.close()
+
+    # Print the customer summary
+    print("=" * 42)
+    print(f"{'CUSTOMER ORDER SUMMARY':^42}")
+    print("=" * 42)
+    print(f"{'Customer ID:':<25}{userid:>17}")
+    print(f"{'Number of orders:':<25}{order_count:>17}")
+    amount = f"${total_spent:.2f}"
+    print(f"{'Total spent:':<25}{amount:>17}")
+    print("-" * 42)
+
+    # Print product names and quantities
+    print(f"{'Product':<30}{'Quantity':>12}")
+    print("-" * 42)
+
+    for i in range(len(product_names)):
+        print(f"{product_names[i]:<30}{product_counts[i]:>12}")
+
+    print("=" * 42)
+
+def main():
+    """blah blah"""
+
+    #if authenticate doesnt return user id??
+    userid=authenticate()
+
+    order=input('order? y/n ')
+    order=order.lower()
+
+    while "y" in order:
+        products=scan_barcode()
+        product_list=lookup_products(products)
+
+        pack_products(product_list)
+
+        complete_order(userid, product_list)
+
+        order=input('more order? y/n')
+        order=order.lower()
+    customer_summary(user_id)
+
+import time
+
+product_list = [
+["sponge", 5],
+["bishop",10],
+["decahedron",15],
+["witch hat",20],
+["upsidedown bowl",25]
+]
+
+def pack_products(products_list):
+    for i in (product_list):
+        current_product = (i[0])
+        time.sleep(1)
+        print(i[0])
+
+        if current_product == "sponge":
+            #run arm movement for sponge
+            print("worked")
+        elif current_product == "bishop":
+            #run arm movement for bishop
+            print("worked")
+        elif current_product == "decahedron":
+            #run arm movement for decahedron
+            print("worked")
+        elif current_product == "witch hat":
+            #run arm movement for witch hat
+            print("worked")
+        elif current_product == "upsidedown bowl":
+            #run arm movement for decahedron
+            print("worked")
+
+        else:
+            print("Product destination not found :(")
+
+pack_products(product_list)
