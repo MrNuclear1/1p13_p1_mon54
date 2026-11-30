@@ -1,3 +1,5 @@
+import bcrypt
+
 ## Constants
 USERS_FILENAME = "users.csv"
 CSV_UNSAFE_CHARACTERS = ',"\r\n'
@@ -74,7 +76,7 @@ def sign_up():
 
     # Check existing records
     users_file = open(USERS_FILENAME, "a")
-    users-file.close()
+    users_file.close()
     users_file = open(USERS_FILENAME, "r", encoding="utf-8")
 
 
@@ -183,7 +185,7 @@ def lookup_products(products):
 products= 'Sponge Bottle Rook'
 
 list = lookup_products(products)
-print(list)
+#print(list)
 
 import random
 import turtle
@@ -205,7 +207,7 @@ def complete_order(userid, product_list):
     for name, price in product_list:
         line += "," + name
 
-    file = open("orders.csv",'w')
+    file = open("orders.csv",'a')
     file.write(line + "\n")
     file.close
 
@@ -277,7 +279,7 @@ def complete_order(userid, product_list):
             t.goto(right,y)
             t.write(amount,align="right",font=style)
             y -= 25
-    screen.exitonclick()
+
 
 #test
 # orders = [["Notesbook",4.50],["Pen",1.25],["Backpack",39.99]]
@@ -346,54 +348,94 @@ def main():
     #if authenticate doesnt return user id??
     userid=authenticate()
 
-    order=input('order? y/n ')
+    order=input('Would you like to make an order? y/n: ')
     order=order.lower()
 
     while "y" in order:
         products=scan_barcode()
+        #products='Sponge Bottle Rook'
+
         product_list=lookup_products(products)
 
         pack_products(product_list)
 
         complete_order(userid, product_list)
 
-        order=input('more order? y/n')
+        order=input('Would you like to make another order? y/n')
         order=order.lower()
-    customer_summary(user_id)
+    customer_summary(userid)
 
 import time
 
-product_list = [
-["sponge", 5],
-["bishop",10],
-["decahedron",15],
-["witch hat",20],
-["upsidedown bowl",25]
-]
+# product_list = [
+# ["sponge", 5],
+# ["bishop",10],
+# ["decahedron",15],
+# ["witch hat",20],
+# ["upsidedown bowl",25]]
 
-def pack_products(products_list):
+def pack_products(product_list):
     for i in (product_list):
         current_product = (i[0])
         time.sleep(1)
         print(i[0])
 
-        if current_product == "sponge":
-            #run arm movement for sponge
+        if current_product == "Sponge":
+            arm.home()
+            sleep(1)
+            arm.rotate_gripper(-2000)
+            sleep(1)
+            arm.rotate_wrist(158)
+            arm.rotate_gripper(1080)
+            sleep(1)
+            arm.set_arm_position([0.6576581522200089, 0.2683558926818216, 0.24587987044068113])
+            sleep(1)
+            arm.set_arm_position([0.679381689098149, 0.2204564120844092, 0.17231295443024297])
+            sleep(1)
+            arm.rotate_gripper(-1080)
+            sleep(1)
+            arm.rotate_shoulder(-20)
+            sleep(1)
+            #BASKET
+            arm.set_arm_position([0.04156868013291818, -0.4338877917384765, 0.4586449691769377])
+            sleep(1)
+            arm.rotate_gripper(1080)
+            sleep(1)
             print("worked")
-        elif current_product == "bishop":
-            #run arm movement for bishop
+
+        elif current_product == "Bottle":
+            arm.home()
+            arm.rotate_gripper(-2000)
+            arm.rotate_wrist(-159)
+            arm.rotate_gripper(420)
+            arm.set_arm_position([0.7032788836876254, 0.057860788542007394, 0.25576849644742444])
+            arm.rotate_base(2)
+            arm.rotate_shoulder(3)
+            arm.rotate_gripper(-480)
+            arm.rotate_shoulder(-15)
+            arm.set_arm_position([0.04156868013291818, -0.4338877917384765, 0.4586449691769377])
+            arm.rotate_base(-5)
+            arm.rotate_gripper(1080)
             print("worked")
-        elif current_product == "decahedron":
+
+        elif current_product == "Rook":
             #run arm movement for decahedron
             print("worked")
-        elif current_product == "witch hat":
+        elif current_product == "D12":
             #run arm movement for witch hat
             print("worked")
-        elif current_product == "upsidedown bowl":
+        elif current_product == "WitchHat":
+            #run arm movement for decahedron
+            print("worked")
+        elif current_product == "Bowl":
             #run arm movement for decahedron
             print("worked")
 
         else:
             print("Product destination not found :(")
 
-pack_products(product_list)
+#pack_products(product_list)
+
+
+##
+main()
