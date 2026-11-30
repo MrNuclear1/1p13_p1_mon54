@@ -77,7 +77,7 @@ def sign_up():
 
     # Check existing records
     users_file = open(USERS_FILENAME, "a")
-    users-file.close()
+    users_file.close()
     users_file = open(USERS_FILENAME, "r", encoding="utf-8")
 
 
