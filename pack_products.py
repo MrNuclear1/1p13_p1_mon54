@@ -15,7 +15,26 @@ def pack_products(products_list):
         print(i[0])
 
         if current_product == "sponge":
-            #run arm movement for sponge
+            arm.home()
+            sleep(1)
+            arm.rotate_gripper(-2000)
+            sleep(1)
+            arm.rotate_wrist(158)
+            arm.rotate_gripper(1080)
+            sleep(1)
+            arm.set_arm_position([0.6576581522200089, 0.2683558926818216, 0.24587987044068113])
+            sleep(1)
+            arm.set_arm_position([0.679381689098149, 0.2204564120844092, 0.17231295443024297])
+            sleep(1)
+            arm.rotate_gripper(-1080)
+            sleep(1)
+            arm.rotate_shoulder(-20)
+            sleep(1)
+            ##BASKET
+            arm.set_arm_position([0.04156868013291818, -0.4338877917384765, 0.4586449691769377])
+            sleep(1)
+            arm.rotate_gripper(1080)
+            sleep(1)
             print("worked")
         elif current_product == "bishop":
             #run arm movement for bishop
