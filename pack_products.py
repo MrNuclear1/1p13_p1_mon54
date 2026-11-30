@@ -1,4 +1,14 @@
 import time
+import sys
+
+sys.path.append("../")
+
+from time import sleep
+from Common.qarm_interface_wrapper import *
+
+GRIPPER_IMPLEMENTATION = 1
+arm = QArmInterface(GRIPPER_IMPLEMENTATION)
+scan_barcode = BarcodeScanner.scan_barcode
 
 product_list = [
 ["sponge", 5],
