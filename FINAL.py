@@ -193,6 +193,7 @@ tax_rate = 0.13
 orders_file = "orders.csv"
 
 def complete_order(userid, product_list):
+    """The complete order functions takes one order of a user and creates a summary for the order which includes the users name, product name, the item name and prices, as well as the final prices for the order."""
     #Calculates total
     subtotal = 0 #initializes
     for name, price in product_list:
