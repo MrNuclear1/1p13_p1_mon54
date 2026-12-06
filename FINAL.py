@@ -193,7 +193,11 @@ tax_rate = 0.13
 orders_file = "orders.csv"
 
 def complete_order(userid, product_list):
-    """The complete order functions takes one order of a user and creates a summary for the order which includes the users name, product name, the item name and prices, as well as the final prices for the order."""
+    """
+    Becky Fang
+    400696606
+    
+    The complete order function takes one order of a user and creates a summary for the order which includes the users name, product name, the item name and prices, as well as the final prices for the order."""
     #Calculates total
     subtotal = 0 #initializes
     for name, price in product_list:
@@ -219,6 +223,7 @@ def complete_order(userid, product_list):
             count += 1
     file.close()
 
+    #Set up of turtle screen for reciept
     height = 330 + 25 * len(product_list)
     screen = turtle.Screen()
     screen.setup(460, height + 40)
@@ -233,7 +238,7 @@ def complete_order(userid, product_list):
     right = 160
     top = height / 2
 
-    #white paper
+    #White paper
     t.goto(-180, top)
     t.fillcolor("white")
     t.begin_fill()
@@ -261,6 +266,7 @@ def complete_order(userid, product_list):
     rows.append(("CENTER",f"You have placed {count} order(s) so far.","darkblue"))
 
     y = top - 35
+    #Placement of titles and subtitles
     for label, amount, color in rows:
         t.color(color)
         if label == "LINE":
