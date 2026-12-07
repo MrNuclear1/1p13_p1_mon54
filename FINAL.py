@@ -175,24 +175,30 @@ def authenticate():
 
 def lookup_products(products):
     """Function uses a list of products as a parameter, retireves the prices and returns a 2D list with the product and price, or outputs an error message if a product is invalid. """
-
+    
+    #creates an empty list for products and prices to be added in
     list=[]
 
-    # products= scan_barcode()
+    products= scan_barcode()
     products = products.split(' ')
 
     for i in products:
 
+        #set variable for if an item is found to be false
         item_found = False
 
         file = open("products.csv", 'r')
 
         for line in file:
+            #goes through each line in the file and sperates the products from their prices
             item = line.split(',')
 
+            #the product is the first element in the list
             product=item[0]
+            #the price is the second element in the list
             price = item[1]
 
+            #checks is the item ordered is a valid product before adding it to the list
             if i == product:
                 list.append([product, float(price)])
 
@@ -200,9 +206,11 @@ def lookup_products(products):
 
         file.close()
 
+        #prints an error message is the item is an invalid object
         if item_found == False:
             print(i, 'does not exist')
-
+   
+    #returns the list with the products name and price
     return list
 
 #testing
