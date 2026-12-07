@@ -384,24 +384,32 @@ def customer_summary(userid):
 def main():
     """blah blah"""
 
-    #if authenticate doesnt return user id??
+    #log in or sign up
     userid=authenticate()
 
+    #ask if user wants to place an order
     order=input('Would you like to make an order? y/n: ')
     order=order.lower()
 
     while "y" in order:
+        #Scan products
         products=scan_barcode()
-        #products='Sponge Bottle Rook'
-
+        
+        #Find prices for scanned products
         product_list=lookup_products(products)
 
+        #Pack the products
         pack_products(product_list)
 
+        #Print invoice and save the order
         complete_order(userid, product_list)
 
+        #Ask is they want to make another order
         order=input('Would you like to make another order? y/n')
         order=order.lower()
+        products=scan_barcode()
+
+    #SHow order history when user is done
     customer_summary(userid)
 
 import time
