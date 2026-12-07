@@ -1,14 +1,16 @@
+##IMPORTS
 import bcrypt
+import time
+import random
+import turtle
 
-## Constants
-USERS_FILENAME = "users.csv"
-CSV_UNSAFE_CHARACTERS = ',"\r\n'
-MINIMUM_PASSWORD_LENGTH = 6
-PASSWORD_SYMBOLS = "!.@#$%^&*()_[]"
-BCRYPT_MAX_PASSWORD_BYTES = 72  # bcrypt limits bytes, which can outnumber characters.
+##FUNCTIONS
+
+#testing
+def scan_barcode():
+    return 'Sponge Bottle Rook'
 
 
-## Password Validation
 def password_is_strong(password):
     """Check whether a password satisfies the five strength requirements.
 
@@ -41,7 +43,6 @@ def password_is_strong(password):
     return has_uppercase and has_lowercase and has_digit and has_symbol
 
 
-## Account Registration
 def sign_up():
     """Create a warehouse account with a unique user ID and a strong password.
 
@@ -121,45 +122,29 @@ def sign_up():
     return None
 
 
-
-# sign_up()
-
 def authenticate():
-    """
-    Yusuf Pasha
-    400684246
-    
-    This program is meant to authenticate a users account by comparing their entered credentials,
-    with the stored account information in the CSV file. When checking passwords, it uses the bcrypt library, 
-    to check the encrypted password against the encrpyted version of the inputed password, 
-    by running the inputed plain text password through the encrpytion algorithm, and then checking for a matching hash 
-    If a user has no account it will redirect them to the signup function
-    """
+    """description"""
 
-     """
-    Authenticates users based on their ID and Password
+    #Creates a users.csv if it does not exist.
+    file=open("users.csv", "a")
+    file.close()
 
-    Takes no parameters
-    Returns the user ID as a str iff the user succsefully authenticates
-    outputs username and password prompts, and succsess/fail messages
-    """
     while True:
         account = input("Do you have an account? (yes/no): ")
 
-        
+        #if the user doesnt have an account we call signup to remedy that
         if account == "no":
             sign_up()
-        #if the user doesnt have an account we call signup to remedy that
-        
+
         user_id = input("Enter user ID: ")
         password = input("Enter password: ")
 
-        file = open("users.csv", "r")
         #opens the csv database in read mode because we are not writing, only checking for matches
-        
+        file = open("users.csv", "r")
+
+        #parses through the lines, seperating user names and hashed passwords
         for line in file:
             user = line.strip().split(",")
-             #parses through the lines, seperating user names and hashed passwords
 
             if user[0] == user_id and bcrypt.checkpw(password.encode('utf-8'), user[1].encode('utf-8')):
                 # checks if the username inputed matches with the username in the csv
@@ -171,15 +156,13 @@ def authenticate():
         file.close()
         print("Login failed")
 
-# authenticate()
 
 def lookup_products(products):
     """Function uses a list of products as a parameter, retireves the prices and returns a 2D list with the product and price, or outputs an error message if a product is invalid. """
-    
+
     #creates an empty list for products and prices to be added in
     list=[]
 
-    products= scan_barcode()
     products = products.split(' ')
 
     for i in products:
@@ -209,27 +192,14 @@ def lookup_products(products):
         #prints an error message is the item is an invalid object
         if item_found == False:
             print(i, 'does not exist')
-   
+
     #returns the list with the products name and price
     return list
 
-#testing
-products= 'Sponge Bottle Rook'
-
-list = lookup_products(products)
-#print(list)
-
-import random
-import turtle
-tax_rate = 0.13
-orders_file = "orders.csv"
 
 def complete_order(userid, product_list):
-    """
-    Becky Fang
-    400696606
-    
-    The complete order function takes one order of a user and creates a summary for the order which includes the users name, product name, the item name and prices, as well as the final prices for the order."""
+    """Description"""
+
     #Calculates total
     subtotal = 0 #initializes
     for name, price in product_list:
@@ -270,7 +240,7 @@ def complete_order(userid, product_list):
     right = 160
     top = height / 2
 
-    #White paper
+    #white paper
     t.goto(-180, top)
     t.fillcolor("white")
     t.begin_fill()
@@ -320,11 +290,8 @@ def complete_order(userid, product_list):
             y -= 25
 
 
-#test
-# orders = [["Notesbook",4.50],["Pen",1.25],["Backpack",39.99]]
-# complete_order("user123", orders)
-
 def customer_summary(userid):
+    """description"""
 
     # Initialize variables and lists
     total_spent = 0
@@ -387,14 +354,14 @@ def main():
     #log in or sign up
     userid=authenticate()
 
-    #ask if user wants to place an order
+    #ask if customers wants to place an order
     order=input('Would you like to make an order? y/n: ')
     order=order.lower()
 
     while "y" in order:
         #Scan products
         products=scan_barcode()
-        
+
         #Find prices for scanned products
         product_list=lookup_products(products)
 
@@ -404,76 +371,72 @@ def main():
         #Print invoice and save the order
         complete_order(userid, product_list)
 
-        #Ask is they want to make another order
+        #Ask if they want to order again
         order=input('Would you like to make another order? y/n')
         order=order.lower()
         products=scan_barcode()
 
-    #SHow order history when user is done
+    #Show order history when the customer is done
     customer_summary(userid)
 
-import time
-
-# product_list = [
-# ["sponge", 5],
-# ["bishop",10],
-# ["decahedron",15],
-# ["witch hat",20],
-# ["upsidedown bowl",25]]
 
 def pack_products(product_list):
+    """Description"""
+
     for i in (product_list):
         current_product = (i[0])
         time.sleep(1)
         print(i[0])
 
         if current_product == "Sponge":
-            arm.home()
-            sleep(1)
-            arm.rotate_gripper(-2000)
-            sleep(1)
-            arm.rotate_wrist(158)
-            arm.rotate_gripper(1080)
-            sleep(1)
-            arm.set_arm_position([0.6576581522200089, 0.2683558926818216, 0.24587987044068113])
-            sleep(1)
-            arm.set_arm_position([0.679381689098149, 0.2204564120844092, 0.17231295443024297])
-            sleep(1)
-            arm.rotate_gripper(-1080)
-            sleep(1)
-            arm.rotate_shoulder(-20)
-            sleep(1)
-            #BASKET
-            arm.set_arm_position([0.04156868013291818, -0.4338877917384765, 0.4586449691769377])
-            sleep(1)
-            arm.rotate_gripper(1080)
-            sleep(1)
-            print("worked")
+            # arm.home()
+            # sleep(1)
+            # arm.rotate_gripper(-2000)
+            # sleep(1)
+            # arm.rotate_wrist(158)
+            # arm.rotate_gripper(1080)
+            # sleep(1)
+            # arm.set_arm_position([0.6576581522200089, 0.2683558926818216, 0.24587987044068113])
+            # sleep(1)
+            # arm.set_arm_position([0.679381689098149, 0.2204564120844092, 0.17231295443024297])
+            # sleep(1)
+            # arm.rotate_gripper(-1080)
+            # sleep(1)
+            # arm.rotate_shoulder(-20)
+            # sleep(1)
+            # #BASKET
+            # arm.set_arm_position([0.04156868013291818, -0.4338877917384765, 0.4586449691769377])
+            # sleep(1)
+            # arm.rotate_gripper(1080)
+            # sleep(1)
+            print('worked')
 
         elif current_product == "Bottle":
-            arm.home()
-            arm.rotate_gripper(-2000)
-            arm.rotate_wrist(-159)
-            arm.rotate_gripper(420)
-            arm.set_arm_position([0.7032788836876254, 0.057860788542007394, 0.25576849644742444])
-            arm.rotate_base(2)
-            arm.rotate_shoulder(3)
-            arm.rotate_gripper(-480)
-            arm.rotate_shoulder(-15)
-            arm.set_arm_position([0.04156868013291818, -0.4338877917384765, 0.4586449691769377])
-            arm.rotate_base(-5)
-            arm.rotate_gripper(1080)
-            print("worked")
+            # arm.home()
+            # arm.rotate_gripper(-2000)
+            # arm.rotate_wrist(-159)
+            # arm.rotate_gripper(420)
+            # arm.set_arm_position([0.7032788836876254, 0.057860788542007394, 0.25576849644742444])
+            # arm.rotate_base(2)
+            # arm.rotate_shoulder(3)
+            # arm.rotate_gripper(-480)
+            # arm.rotate_shoulder(-15)
+            # arm.set_arm_position([0.04156868013291818, -0.4338877917384765, 0.4586449691769377])
+            # arm.rotate_base(-5)
+            # arm.rotate_gripper(1080)
+            print('worked')
 
         elif current_product == "Rook":
-            #run arm movement for decahedron
             print("worked")
+
         elif current_product == "D12":
             #run arm movement for witch hat
             print("worked")
+
         elif current_product == "WitchHat":
             #run arm movement for decahedron
             print("worked")
+
         elif current_product == "Bowl":
             #run arm movement for decahedron
             print("worked")
@@ -481,8 +444,19 @@ def pack_products(product_list):
         else:
             print("Product destination not found :(")
 
-#pack_products(product_list)
 
+##CONSTANTS
+USERS_FILENAME = "users.csv"
+CSV_UNSAFE_CHARACTERS = ',"\r\n'
+MINIMUM_PASSWORD_LENGTH = 6
+PASSWORD_SYMBOLS = "!.@#$%^&*()_[]"
+BCRYPT_MAX_PASSWORD_BYTES = 72  # bcrypt limits bytes, which can outnumber characters.
+tax_rate = 0.13
+orders_file = "orders.csv"
 
-##
+##MAIN CODE
 main()
+
+
+
+
