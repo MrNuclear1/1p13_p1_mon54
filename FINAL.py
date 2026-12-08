@@ -1,11 +1,11 @@
 """ENG 1P13 - Robotic End Effector System
 
 Team Members:
-    Yusuf Pasha (pashay)
+    Yusuf Pasha (400684246)
     Kaifan Xu (xuk99) 
     Harshaan Randhawa (randhh24) 
-    Leen Al Halabi (alhalal) 
-    Becky Fang (fangb16)
+    Leen Al Halabi (400711191) 
+    Becky Fang ()
 
 This program manages automates warhouse orders using a Q-Arm. 
 It allows users to register and log in, scans product barcodes, 
