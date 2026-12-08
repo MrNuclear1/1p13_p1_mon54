@@ -1,3 +1,11 @@
+"""
+Student name: kaifan Xu
+Function name: sign_up.py
+"""
+
+
+
+
 import bcrypt
 
 
