@@ -1,3 +1,18 @@
+"""ENG 1P13 - Robotic End Effector System
+
+Team Members:
+    Yusuf Pasha (pashay)
+    Kaifan Xu (xuk99) 
+    Harshaan Randhawa (randhh24) 
+    Leen Al Halabi (alhalal) 
+    Becky Fang (fangb16)
+
+This program manages automates warhouse orders using a Q-Arm. 
+It allows users to register and log in, scans product barcodes, 
+retrieves product prices, packs products, creates invoices, and 
+tracks customer order histories. 
+"""
+
 ##IMPORTS
 import bcrypt
 import time
@@ -6,14 +21,12 @@ import turtle
 
 ##FUNCTIONS
 
-#testing
-def scan_barcode():
-    return 'Sponge Bottle Rook'
-
 
 def password_is_strong(password):
     """Check whether a password satisfies the five strength requirements.
 
+    Author: Kaifan Xu
+    
     Parameters: password is the string to check.
     Input: None.
     Output: None.
@@ -46,6 +59,8 @@ def password_is_strong(password):
 def sign_up():
     """Create a warehouse account with a unique user ID and a strong password.
 
+    Author: Kaifan Xu 
+    
     Parameters: None.
     Input: A user ID and password from the keyboard and records from users.csv,
         if the file exists.
@@ -123,7 +138,15 @@ def sign_up():
 
 
 def authenticate():
-    """description"""
+    """Authenticates an existing user or allows a new user to create an account
+    
+    Author: Yusuf Pasha
+    
+    Parameters: None
+    Input: User ID and Password
+    Output: Login success or failure message
+    Returns: User ID after successful authentification
+    """
 
     #Creates a users.csv if it does not exist.
     file=open("users.csv", "a")
@@ -158,7 +181,16 @@ def authenticate():
 
 
 def lookup_products(products):
-    """Function uses a list of products as a parameter, retireves the prices and returns a 2D list with the product and price, or outputs an error message if a product is invalid. """
+    """Finds the prices of scanned products using the products.csv file
+    
+    Author: Leen Al Halabi
+    
+    Parameters: 
+        Products: String of product names seperated by spaces
+    Input: Product information from products.csv
+    Output: Warning message for products not found
+    Returns: 2D list containing product names and prices
+    """
 
     #creates an empty list for products and prices to be added in
     list=[]
@@ -198,7 +230,17 @@ def lookup_products(products):
 
 
 def complete_order(userid, product_list):
-    """Description"""
+    """Calculated the order total, generates an invoice, and saves the order information
+    
+    Author: Becky Fang
+    
+    Parameters: 
+        userid: ID of user
+        product_list: 2D list of product names and prices
+    Input: None
+    Output: Displays an invoice and updates orders.csv
+    Returns: None
+    """
 
     #Calculates total
     subtotal = 0 #initializes
@@ -291,7 +333,16 @@ def complete_order(userid, product_list):
 
 
 def customer_summary(userid):
-    """description"""
+    """Displays a summary of the customer's previous orders and total spending.
+    
+    Author: Harshaan Randhawa
+    
+    Parameters:
+        userid: ID of user
+    Input: Previous order records from orders.csv
+    Output: Formatted order history and spending summary
+    Returns: None
+    """
 
     # Initialize variables and lists
     total_spent = 0
@@ -349,7 +400,14 @@ def customer_summary(userid):
     print("=" * 42)
 
 def main():
-    """blah blah"""
+    """Controls the warehouse ordering process by connecting authentification, 
+    barcode scanning, product lookup, packing, and order completion.
+    
+    Parameters: None
+    Input: Customer responses and function return values
+    Output: Coordinates orders and displayes order summaries
+    Returns: None
+    """
 
     #log in or sign up
     userid=authenticate()
@@ -381,7 +439,14 @@ def main():
 
 
 def pack_products(product_list):
-    """Description"""
+    """Controls the Q-Arm to move scanned products into their assigned shipping locations.
+    
+    Parameters:
+        product_list: 2D list of product names and prices
+    Input: None
+    Output: Q-Arm movement commands
+    Returns: None
+    """
 
     for i in (product_list):
         current_product = (i[0])
@@ -389,42 +454,40 @@ def pack_products(product_list):
         print(i[0])
 
         if current_product == "Sponge":
-            # arm.home()
-            # sleep(1)
-            # arm.rotate_gripper(-2000)
-            # sleep(1)
-            # arm.rotate_wrist(158)
-            # arm.rotate_gripper(1080)
-            # sleep(1)
-            # arm.set_arm_position([0.6576581522200089, 0.2683558926818216, 0.24587987044068113])
-            # sleep(1)
-            # arm.set_arm_position([0.679381689098149, 0.2204564120844092, 0.17231295443024297])
-            # sleep(1)
-            # arm.rotate_gripper(-1080)
-            # sleep(1)
-            # arm.rotate_shoulder(-20)
-            # sleep(1)
-            # #BASKET
-            # arm.set_arm_position([0.04156868013291818, -0.4338877917384765, 0.4586449691769377])
-            # sleep(1)
-            # arm.rotate_gripper(1080)
-            # sleep(1)
-            print('worked')
+            arm.home()
+            sleep(1)
+            arm.rotate_gripper(-2000)
+            sleep(1)
+            arm.rotate_wrist(158)
+            arm.rotate_gripper(1080)
+            sleep(1)
+            arm.set_arm_position([0.6576581522200089, 0.2683558926818216, 0.24587987044068113])
+            sleep(1)
+            arm.set_arm_position([0.679381689098149, 0.2204564120844092, 0.17231295443024297])
+            sleep(1)
+            arm.rotate_gripper(-1080)
+            sleep(1)
+            arm.rotate_shoulder(-20)
+            sleep(1)
+            #BASKET
+            arm.set_arm_position([0.04156868013291818, -0.4338877917384765, 0.4586449691769377])
+            sleep(1)
+            arm.rotate_gripper(1080)
+            sleep(1)
 
         elif current_product == "Bottle":
-            # arm.home()
-            # arm.rotate_gripper(-2000)
-            # arm.rotate_wrist(-159)
-            # arm.rotate_gripper(420)
-            # arm.set_arm_position([0.7032788836876254, 0.057860788542007394, 0.25576849644742444])
-            # arm.rotate_base(2)
-            # arm.rotate_shoulder(3)
-            # arm.rotate_gripper(-480)
-            # arm.rotate_shoulder(-15)
-            # arm.set_arm_position([0.04156868013291818, -0.4338877917384765, 0.4586449691769377])
-            # arm.rotate_base(-5)
-            # arm.rotate_gripper(1080)
-            print('worked')
+            arm.home()
+            arm.rotate_gripper(-2000)
+            arm.rotate_wrist(-159)
+            arm.rotate_gripper(420)
+            arm.set_arm_position([0.7032788836876254, 0.057860788542007394, 0.25576849644742444])
+            arm.rotate_base(2)
+            arm.rotate_shoulder(3)
+            arm.rotate_gripper(-480)
+            arm.rotate_shoulder(-15)
+            arm.set_arm_position([0.04156868013291818, -0.4338877917384765, 0.4586449691769377])
+            arm.rotate_base(-5)
+            arm.rotate_gripper(1080)
 
         elif current_product == "Rook":
             print("worked")
