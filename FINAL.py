@@ -3,7 +3,7 @@
 Team Members:
     Yusuf Pasha (400684246)
     Kaifan Xu () 
-    Harshaan Randhawa () 
+    Harshaan Randhawa (400709531) 
     Leen Al Halabi (400711191) 
     Becky Fang (400696606)
 
