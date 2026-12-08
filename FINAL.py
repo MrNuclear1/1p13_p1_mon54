@@ -2,10 +2,10 @@
 
 Team Members:
     Yusuf Pasha (400684246)
-    Kaifan Xu (xuk99) 
-    Harshaan Randhawa (randhh24) 
+    Kaifan Xu () 
+    Harshaan Randhawa () 
     Leen Al Halabi (400711191) 
-    Becky Fang ()
+    Becky Fang (400696606)
 
 This program manages automates warhouse orders using a Q-Arm. 
 It allows users to register and log in, scans product barcodes, 
