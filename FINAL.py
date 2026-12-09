@@ -490,19 +490,61 @@ def pack_products(product_list):
             arm.rotate_gripper(1080)
 
         elif current_product == "Rook":
-            print("worked")
+            arm.home()
+            arm.rotate_gripper(-2000)
+            arm.rotate_wrist(-159)
+            arm.rotate_gripper(420)
+            arm.set_arm_position([0.7033, 0.0079, 0.2558])
+            arm.rotate_base(2)
+            arm.rotate_shoulder(3)
+            arm.rotate_gripper(-480)
+            arm.rotate_shoulder(-15)
+            arm.set_arm_position([0.04156868013291818, -0.4338877917384765, 0.4586449691769377])
+            arm.rotate_base(-5)
+            arm.rotate_gripper(1080)
 
         elif current_product == "D12":
-            #run arm movement for witch hat
-            print("worked")
+            arm.home()
+            arm.rotate_gripper(-2000)
+            arm.rotate_wrist(-159)
+            arm.rotate_gripper(420)
+            arm.set_arm_position([0.7033, -0.0421, 0.2558])
+            arm.rotate_base(2)
+            arm.rotate_shoulder(3)
+            arm.rotate_gripper(-480)
+            arm.rotate_shoulder(-15)
+            arm.set_arm_position([0.04156868013291818, -0.4338877917384765, 0.4586449691769377])
+            arm.rotate_base(-5)
+            arm.rotate_gripper(1080)
+
 
         elif current_product == "WitchHat":
-            #run arm movement for decahedron
-            print("worked")
+            arm.home()
+            arm.rotate_gripper(-2000)
+            arm.rotate_wrist(-159)
+            arm.rotate_gripper(420)
+            arm.set_arm_position([0.7033, -0.0921, 0.2558])
+            arm.rotate_base(2)
+            arm.rotate_shoulder(3)
+            arm.rotate_gripper(-480)
+            arm.rotate_shoulder(-15)
+            arm.set_arm_position([0.04156868013291818, -0.4338877917384765, 0.4586449691769377])
+            arm.rotate_base(-5)
+            arm.rotate_gripper(1080)
 
         elif current_product == "Bowl":
-            #run arm movement for decahedron
-            print("worked")
+            arm.home()
+            arm.rotate_gripper(-2000)
+            arm.rotate_wrist(-159)
+            arm.rotate_gripper(420)
+            arm.set_arm_position([0.7033, -0.1421, 0.2558])
+            arm.rotate_base(2)
+            arm.rotate_shoulder(3)
+            arm.rotate_gripper(-480)
+            arm.rotate_shoulder(-15)
+            arm.set_arm_position([0.04156868013291818, -0.4338877917384765, 0.4586449691769377])
+            arm.rotate_base(-5)
+            arm.rotate_gripper(1080)
 
         else:
             print("Product destination not found :(")
